@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Under Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&display=swap">
+<style>
+/* A haunted construction site: moonlit fog, drifting ghosts, bats, cobwebs and hazard tape. Dark in both themes by design. */
+:root {
+  --night: #0b0d1a; --night-2: #1a1430; --moon: #f3efd6; --ink: #e9e4f5; --muted: #a79fc0;
+  --hazard: #f5c518; --hazard-dark: #111; --slime: #8cf27a; --ghost: rgba(240, 244, 255, .92);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: radial-gradient(ellipse at 78% 12%, #2c2550 0%, var(--night-2) 35%, var(--night) 75%);
+  color: var(--ink); font-family: "Special Elite", "Courier New", monospace; overflow-x: hidden;
+  min-height: 100vh; min-height: 100dvh; position: relative;
+}
+.moon { position: fixed; top: 6vh; right: 8vw; width: clamp(80px, 14vw, 150px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffef2, var(--moon) 55%, #d8d2ad);
+  box-shadow: 0 0 60px 20px rgba(243, 239, 214, .25); }
+.web { position: fixed; top: 0; width: clamp(120px, 22vw, 220px); opacity: .55; pointer-events: none; }
+.web.l { left: 0; } .web.r { right: 0; transform: scaleX(-1); top: auto; bottom: 0; transform: scale(-1, -1); }
+
+.fog { position: fixed; left: -50%; width: 200%; height: 40vh; bottom: -8vh; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(200, 200, 230, .18), transparent 60%);
+  animation: drift 26s linear infinite; }
+.fog.b { bottom: 4vh; opacity: .6; animation-duration: 40s; animation-direction: reverse; }
+@keyframes drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+
+.ghost { position: fixed; font-size: clamp(34px, 6vw, 64px); opacity: .85; pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(220, 230, 255, .7)); animation: float 7s ease-in-out infinite; }
+.g1 { top: 18vh; left: 6vw; } .g2 { top: 58vh; right: 7vw; animation-delay: -2s; animation-duration: 9s; }
+.g3 { top: 76vh; left: 14vw; font-size: clamp(24px, 4vw, 40px); animation-delay: -4s; opacity: .5; }
+@keyframes float { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 50% { transform: translate(14px, -22px) rotate(5deg); } }
+.bat { position: fixed; font-size: 26px; pointer-events: none; animation: flap 12s linear infinite; }
+.b1 { top: 12vh; } .b2 { top: 30vh; animation-delay: -6s; animation-duration: 15s; font-size: 20px; }
+@keyframes flap { from { left: -40px; transform: translateY(0); } 50% { transform: translateY(-30px); } to { left: 105vw; transform: translateY(10px); } }
+
+.tape { position: relative; z-index: 2; margin: 0 -10vw; padding: 10px 0; overflow: hidden; white-space: nowrap;
+  background: repeating-linear-gradient(-45deg, var(--hazard) 0 26px, var(--hazard-dark) 26px 52px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .5); }
+.tape span { display: inline-block; background: var(--hazard); color: var(--hazard-dark); font: 700 15px/1 system-ui, sans-serif;
+  letter-spacing: .14em; padding: 6px 14px; margin-right: 40px; }
+.tape.top { transform: rotate(-3deg); margin-top: 28px; }
+.tape.bot { transform: rotate(2.5deg); }
+
+main { position: relative; z-index: 3; max-width: 760px; margin: 0 auto; padding: 56px 16px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); text-align: center; }
+.sign { background: linear-gradient(#2a2340, #1b1630); border: 3px solid #4a3f6b; border-radius: 10px; padding: 34px 22px 30px;
+  box-shadow: 0 0 0 6px rgba(0, 0, 0, .35), 0 20px 50px rgba(0, 0, 0, .6); position: relative; }
+.sign::before, .sign::after { content: ""; position: absolute; top: -40px; width: 3px; height: 40px; background: #6b5d92; }
+.sign::before { left: 22%; } .sign::after { right: 22%; }
+.cone { font-size: 40px; line-height: 1; }
+h1 { font-family: "Creepster", "Chiller", fantasy; font-weight: 400; color: var(--slime); margin: 10px 0 6px;
+  font-size: clamp(46px, 11vw, 96px); line-height: .95; letter-spacing: .03em;
+  text-shadow: 0 0 18px rgba(140, 242, 122, .55), 0 4px 0 #2f5a28; animation: flicker 5s infinite; }
+@keyframes flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .35; } 95% { opacity: .9; } 96% { opacity: .2; } 97% { opacity: 1; } }
+.drip { display: block; height: 18px; margin: 0 auto 18px; width: min(320px, 80%);
+  background: radial-gradient(circle at 10% 0, var(--slime) 6px, transparent 7px) 0 0 / 46px 18px repeat-x; opacity: .75; }
+.msg { font-size: clamp(19px, 3.6vw, 24px); line-height: 1.5; margin: 0 auto; max-width: 30ch; }
+.small { color: var(--muted); font-size: 14px; margin-top: 22px; }
+.candles { font-size: 30px; margin-top: 18px; letter-spacing: 18px; }
+.candles span { display: inline-block; animation: glow 2.4s ease-in-out infinite; }
+.candles span:nth-child(2) { animation-delay: -.8s; } .candles span:nth-child(3) { animation-delay: -1.6s; }
+@keyframes glow { 0%, 100% { filter: drop-shadow(0 0 4px #ffb347); } 50% { filter: drop-shadow(0 0 14px #ffcf70); } }
+.back { display: inline-block; margin-top: 34px; color: var(--night); background: var(--moon); text-decoration: none;
+  font: 700 15px system-ui, sans-serif; padding: 10px 18px; border-radius: 999px; box-shadow: 0 0 20px rgba(243, 239, 214, .35); }
+.back:focus-visible { outline: 3px solid var(--slime); outline-offset: 3px; }
+.laugh { display: block; margin: 30px auto 0; font: 700 17px system-ui, sans-serif; color: var(--night); background: var(--slime);
+  border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; box-shadow: 0 0 24px rgba(140, 242, 122, .45); }
+.laugh:focus-visible { outline: 3px solid var(--moon); outline-offset: 3px; }
+.hint { color: var(--muted); font-size: 14px; margin: 10px 0 0; animation: flicker 3s infinite; }
+.hint[hidden] { display: none; }
+body.cackling .ghost { animation-duration: 1.4s; }
+body.cackling h1 { animation: shake .25s infinite; }
+@keyframes shake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-2px, 1px) rotate(-1deg); } 75% { transform: translate(2px, -1px) rotate(1deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="moon" aria-hidden="true"></div>
+<svg class="web l" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#cfc8e8" stroke-width="1.2">
+  <path d="M0 0 L200 200 M0 0 L200 90 M0 0 L90 200 M0 0 L200 20 M0 0 L20 200"/>
+  <path d="M40 4 Q30 30 4 40 M80 8 Q60 60 8 80 M125 12 Q90 90 12 125 M170 16 Q120 120 16 170"/>
+</svg>
+<svg class="web r" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#cfc8e8" stroke-width="1.2">
+  <path d="M0 0 L200 200 M0 0 L200 90 M0 0 L90 200 M0 0 L200 20 M0 0 L20 200"/>
+  <path d="M40 4 Q30 30 4 40 M80 8 Q60 60 8 80 M125 12 Q90 90 12 125"/>
+</svg>
+<div class="ghost g1" aria-hidden="true">👻</div>
+<div class="ghost g2" aria-hidden="true">👻</div>
+<div class="ghost g3" aria-hidden="true">👻</div>
+<div class="bat b1" aria-hidden="true">🦇</div>
+<div class="bat b2" aria-hidden="true">🦇</div>
+<div class="fog" aria-hidden="true"></div>
+<div class="fog b" aria-hidden="true"></div>
+
+<div class="tape top" aria-hidden="true"><span>CAUTION</span><span>SPIRIT AT WORK</span><span>CAUTION</span><span>SPIRIT AT WORK</span><span>CAUTION</span><span>SPIRIT AT WORK</span><span>CAUTION</span><span>SPIRIT AT WORK</span></div>
+
+<main>
+  <div class="sign">
+    <div class="cone" aria-hidden="true">🚧</div>
+    <h1>Under Construction</h1>
+    <span class="drip" aria-hidden="true"></span>
+    <p class="msg">This will serve as just one of Uncle Greg's post-death haunting vehicles...</p>
+    <div class="candles" aria-hidden="true"><span>🕯️</span><span>💀</span><span>🕯️</span></div>
+    <p class="small">Hard hats and garlic recommended. Rattling chains on back order.</p>
+  </div>
+  <button class="laugh" id="laugh" type="button" aria-pressed="false">🔊 Unleash the laugh</button>
+  <p class="hint" id="hint">Tap anywhere to wake the spirit.</p>
+  <a class="back" href="index.html">&larr; Back to the land of the living</a>
+</main>
+<script>
+// Endless maniacal laugh: Uncle Greg's own recording (dad-laugh.mp3) on loop; if it fails to load, a
+// laugh synthesized in the browser. Browsers allow sound only after a user gesture, so it starts on
+// the first click, tap or key press, and the button toggles it.
+(function () {
+  var btn = document.getElementById("laugh"), hint = document.getElementById("hint");
+  var synth = window.speechSynthesis, on = false, timer = null, ctx = null;
+  var rec = new Audio("dad-laugh.mp3"), recOk = true;
+  rec.loop = true; rec.preload = "auto";
+  rec.addEventListener("error", function () { recOk = false; if (on) loop(); });
+  var LINES = ["Mwa ha ha ha ha ha haaa!", "Mwa ha ha ha ha!", "Ha ha ha ha ha ha ha haaa!"];
+  var n = 0, voice = null;
+
+  function pickVoice() {
+    if (!synth) return null;
+    var vs = synth.getVoices();
+    var male = vs.filter(function (v) { return /en/i.test(v.lang) && /(male|david|mark|guy|daniel|fred|george|ryan)/i.test(v.name); });
+    return male[0] || vs.filter(function (v) { return /en/i.test(v.lang); })[0] || vs[0] || null;
+  }
+  if (synth) synth.onvoiceschanged = function () { voice = pickVoice(); };
+
+  // Web Audio fallback: rhythmic falling "ha" bursts through a low formant filter.
+  function tones() {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    var t = ctx.currentTime;
+    for (var i = 0; i < 7; i++) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+      o.type = "sawtooth"; f.type = "bandpass"; f.frequency.value = 700; f.Q.value = 4;
+      var s = t + i * 0.22, p = 150 - i * 7 + (i === 6 ? -30 : 0);
+      o.frequency.setValueAtTime(p * 1.25, s); o.frequency.exponentialRampToValueAtTime(p, s + 0.16);
+      g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(0.5, s + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, s + (i === 6 ? 0.6 : 0.18));
+      o.connect(f); f.connect(g); g.connect(ctx.destination); o.start(s); o.stop(s + 0.7);
+    }
+    timer = setTimeout(loop, 2200);
+  }
+
+  function loop() {
+    if (!on) return;
+    if (recOk) {
+      rec.play().catch(function () { recOk = false; loop(); });
+      return;
+    }
+    if (synth && synth.getVoices().length) {
+      var u = new SpeechSynthesisUtterance(LINES[n++ % LINES.length]);
+      voice = voice || pickVoice(); if (voice) u.voice = voice;
+      u.pitch = 0.1; u.rate = 0.75; u.volume = 1;
+      u.onend = function () { timer = setTimeout(loop, 450); };
+      u.onerror = function () { tones(); };
+      synth.speak(u);
+    } else {
+      tones();
+    }
+  }
+
+  function start() {
+    if (on) return;
+    on = true; btn.textContent = "🔇 Make it stop"; btn.setAttribute("aria-pressed", "true"); hint.hidden = true;
+    document.body.classList.add("cackling"); loop();
+  }
+  function stop() {
+    on = false; clearTimeout(timer); if (synth) synth.cancel(); rec.pause();
+    btn.textContent = "🔊 Unleash the laugh"; btn.setAttribute("aria-pressed", "false");
+    document.body.classList.remove("cackling");
+  }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); on ? stop() : start(); });
+  function firstGesture(e) {
+    if (e.target.closest && e.target.closest("a, button")) return;
+    start(); document.removeEventListener("pointerdown", firstGesture); document.removeEventListener("keydown", firstGesture);
+  }
+  document.addEventListener("pointerdown", firstGesture);
+  document.addEventListener("keydown", firstGesture);
+})();
+</script>
+
+<div class="tape bot" aria-hidden="true"><span>DO NOT CROSS</span><span>HAUNTING IN PROGRESS</span><span>DO NOT CROSS</span><span>HAUNTING IN PROGRESS</span><span>DO NOT CROSS</span><span>HAUNTING IN PROGRESS</span><span>DO NOT CROSS</span></div>
+<div style="height:48px"></div>
+</body>
+</html>
